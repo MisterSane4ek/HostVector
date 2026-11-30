@@ -1,0 +1,206 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:HostVector.Desktop"
+        x:Class="HostVector.Desktop.MainWindow"
+        Title="HostVector — 1.0 beta.2" Width="1360" Height="880"
+        MinWidth="940" MinHeight="620" WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Background="{StaticResource RailBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="22,15">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Border Width="42" Height="42" Background="#203B3A" CornerRadius="10">
+            <PathIcon Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource AccentBrush}" Data="M 2,3 L 6,3 L 6,11 L 12,11 L 12,3 L 16,3 L 16,14 L 13,14 L 13,24 L 9,24 L 9,15 L 6,15 L 6,24 L 2,24 Z M 17,3 L 21,3 L 25,15 L 29,3 L 33,3 L 25,24 Z"/>
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="HostVector" FontWeight="SemiBold" FontSize="20"/>
+            <TextBlock x:Name="VersionText" Text="1.0 beta.2 · Infrastructure monitor" Classes="muted"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Ellipse x:Name="ConnectionDot" Width="8" Height="8" Fill="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="ConnectionText" Text="Disconnected" Width="145" TextTrimming="CharacterEllipsis" Classes="muted" VerticalAlignment="Center" Margin="0,0,6,0"/>
+          <Button x:Name="PauseButton" Content="Pause" IsEnabled="False" AutomationProperties.Name="Pause or resume monitoring"/>
+          <Button x:Name="RefreshButton" Content="Refresh" IsEnabled="False" AutomationProperties.Name="Refresh server measurements"/>
+          <Button x:Name="ConnectButton" Content="Connect" Classes="primary" AutomationProperties.Name="Connection settings and connect"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Border Grid.Row="1" x:Name="Notice" IsVisible="False" Background="#322B23" BorderBrush="{StaticResource WarningBrush}" BorderThickness="3,0,0,0" Padding="16,10">
+      <TextBlock x:Name="NoticeText" Foreground="#F6D8A6" TextWrapping="Wrap"/>
+    </Border>
+    <Grid Grid.Row="2" ColumnDefinitions="258,*">
+      <Border Background="{StaticResource RailBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0" Padding="14,18,14,14">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <Grid ColumnDefinitions="*,Auto" Margin="6,0,6,12">
+            <TextBlock Text="Servers" Classes="heading"/>
+            <TextBlock Grid.Column="1" x:Name="NodeCount" Text="—" Classes="muted" VerticalAlignment="Center"/>
+          </Grid>
+          <TextBox Grid.Row="1" x:Name="SearchBox" Watermark="Filter servers" AutomationProperties.Name="Filter servers by name or address" Margin="0,0,0,12"/>
+          <Grid Grid.Row="2">
+            <ListBox x:Name="NodeList" Background="Transparent" BorderThickness="0" AutomationProperties.Name="Server list" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="12,*" ColumnSpacing="8">
+                    <Ellipse Width="8" Height="8" Fill="{Binding HealthBrush}" VerticalAlignment="Top" Margin="0,6,0,0"/>
+                    <StackPanel Grid.Column="1" Spacing="3">
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                      <TextBlock Text="{Binding Subtitle}" Classes="muted" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="ListEmpty" Text="Connect to load servers." Classes="muted" TextWrapping="Wrap" Margin="8,8,8,0" VerticalAlignment="Top"/>
+          </Grid>
+          <Border Grid.Row="3" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="8,14,0,0">
+            <StackPanel Spacing="4">
+              <TextBlock Text="Read-only monitoring" FontSize="13"/>
+              <TextBlock Text="Local API · SSH transport" Classes="muted"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+      <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,25,28,30" Spacing="20">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="3">
+              <TextBlock Text="INFRASTRUCTURE" Classes="kicker"/>
+              <TextBlock Text="Fleet overview" FontSize="27" FontWeight="SemiBold"/>
+              <TextBlock Text="Health, connectivity and resource telemetry" Classes="muted" TextWrapping="Wrap"/>
+            </StackPanel>
+            <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="7"><Ellipse Fill="{StaticResource AccentBrush}" Width="7" Height="7" VerticalAlignment="Center"/><TextBlock Text="Read-only API" Classes="muted"/></StackPanel>
+            </Border>
+          </Grid>
+          <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="10">
+            <Border Grid.Column="0" Classes="panel" Padding="14,12">
+              <StackPanel Spacing="7"><TextBlock Text="Servers" Classes="muted" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="TotalText" Text="—" Classes="metric" Foreground="{StaticResource InkBrush}"/></StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="panel" Padding="14,12">
+              <StackPanel Spacing="7"><TextBlock Text="Reachable" Classes="muted" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="ReachableText" Text="—" Classes="metric" Foreground="{StaticResource GoodBrush}"/></StackPanel>
+            </Border>
+            <Border Grid.Column="2" Classes="panel" Padding="14,12">
+              <StackPanel Spacing="7"><TextBlock Text="Attention" Classes="muted" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="DegradedText" Text="—" Classes="metric" Foreground="{StaticResource WarningBrush}"/></StackPanel>
+            </Border>
+            <Border Grid.Column="3" Classes="panel" Padding="14,12">
+              <StackPanel Spacing="7"><TextBlock Text="Unconfirmed" Classes="muted" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="UnknownText" Text="—" Classes="metric" Foreground="{StaticResource MutedBrush}"/></StackPanel>
+            </Border>
+            <Border Grid.Column="4" Classes="panel" Padding="14,12">
+              <StackPanel Spacing="7"><TextBlock Text="Agents" Classes="muted" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="AgentsText" Text="—" Classes="metric" Foreground="{StaticResource AccentBrush}"/></StackPanel>
+            </Border>
+          </Grid>
+          <Border x:Name="EmptyPanel" Classes="panel" Padding="24">
+            <StackPanel Spacing="12">
+              <TextBlock x:Name="EmptyTitle" Text="Connect to your monitor" FontSize="23" FontWeight="SemiBold"/>
+              <TextBlock x:Name="EmptyText" Text="Use an existing local SSH tunnel or connect using your verified server host key and private SSH key. No credentials are sent to a third-party service." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+              <Button x:Name="EmptyConnectButton" Content="Configure connection" Classes="primary" HorizontalAlignment="Left"/>
+            </StackPanel>
+          </Border>
+          <StackPanel x:Name="DetailsPanel" IsVisible="False" Spacing="23">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="SELECTED SERVER" Classes="kicker"/>
+                <TextBlock x:Name="SelectedName" Text="—" FontSize="32" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="SelectedAddress" Text="—" Classes="muted" TextWrapping="Wrap"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="6" HorizontalAlignment="Right">
+                <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="5" Padding="10,6" HorizontalAlignment="Right">
+                  <TextBlock x:Name="SelectedHealth" Text="Unconfirmed" FontWeight="SemiBold" FontSize="13"/>
+                </Border>
+                <TextBlock x:Name="SampleText" Text="No sample" Classes="muted" HorizontalAlignment="Right"/>
+              </StackPanel>
+            </Grid>
+            <Border Classes="panel" Padding="12">
+              <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                <StackPanel Spacing="4"><TextBlock Text="Host" Classes="muted"/><TextBlock x:Name="HostText" Text="—" TextWrapping="Wrap"/></StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4"><TextBlock Text="Services" Classes="muted"/><TextBlock x:Name="ServiceText" Text="—" TextWrapping="Wrap"/></StackPanel>
+                <StackPanel Grid.Column="2" Spacing="4"><TextBlock Text="TCP port" Classes="muted"/><TextBlock x:Name="PortText" Text="—" TextWrapping="Wrap"/></StackPanel>
+                <StackPanel Grid.Column="3" Spacing="4"><TextBlock Text="Protocol check" Classes="muted"/><TextBlock x:Name="VpnText" Text="Not tested" TextWrapping="Wrap"/></StackPanel>
+              </Grid>
+            </Border>
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Resources" Classes="heading"/><TextBlock Grid.Column="1" x:Name="AgentText" Classes="muted" Text="Agent not reporting" VerticalAlignment="Center"/></Grid>
+              <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <Border Grid.Column="0" Classes="panel" Padding="16">
+                  <StackPanel Spacing="10"><TextBlock Text="CPU usage" Classes="muted"/><TextBlock x:Name="CpuText" Text="—" Classes="metric"/><ProgressBar x:Name="CpuBar" AutomationProperties.Name="CPU utilization"/></StackPanel>
+                </Border>
+                <Border Grid.Column="1" Classes="panel" Padding="16">
+                  <StackPanel Spacing="10"><TextBlock Text="Memory usage" Classes="muted"/><TextBlock x:Name="RamText" Text="—" Classes="metric"/><ProgressBar x:Name="RamBar" AutomationProperties.Name="Memory utilization"/></StackPanel>
+                </Border>
+                <Border Grid.Column="2" Classes="panel" Padding="16">
+                  <StackPanel Spacing="10"><TextBlock Text="Root disk usage" Classes="muted"/><TextBlock x:Name="DiskText" Text="—" Classes="metric"/><ProgressBar x:Name="DiskBar" AutomationProperties.Name="Root disk utilization"/></StackPanel>
+                </Border>
+              </Grid>
+              <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*,*" ColumnSpacing="14" RowSpacing="16">
+                <StackPanel Spacing="4"><TextBlock Text="Ping / ICMP" Classes="muted"/><TextBlock x:Name="PingText" Classes="fact" Text="—"/></StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4"><TextBlock Text="TCP connect" Classes="muted"/><TextBlock x:Name="TcpText" Classes="fact" Text="—"/></StackPanel>
+                <StackPanel Grid.Column="2" Spacing="4"><TextBlock Text="RX · Mbps" Classes="muted"/><TextBlock x:Name="RxText" Classes="fact" Text="—"/></StackPanel>
+                <StackPanel Grid.Column="3" Spacing="4"><TextBlock Text="TX · Mbps" Classes="muted"/><TextBlock x:Name="TxText" Classes="fact" Text="—"/></StackPanel>
+                <StackPanel Grid.Row="1" Spacing="4"><TextBlock Text="Uptime" Classes="muted"/><TextBlock x:Name="UptimeText" Classes="fact" Text="—"/></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4"><TextBlock Text="Load average · 1m" Classes="muted"/><TextBlock x:Name="LoadText" Classes="fact" Text="—"/></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2" Spacing="4"><TextBlock Text="TCP sockets" Classes="muted"/><TextBlock x:Name="SocketsText" Classes="fact" Text="—"/></StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="3" Spacing="4"><TextBlock Text="Network interface" Classes="muted"/><TextBlock x:Name="InterfaceText" Classes="fact" Text="—"/></StackPanel>
+              </Grid>
+            </StackPanel>
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <StackPanel Spacing="3"><TextBlock Text="History" Classes="heading"/><TextBlock x:Name="HistoryText" Text="Waiting for measurements" Classes="muted" TextWrapping="Wrap"/></StackPanel>
+                <ComboBox Grid.Column="1" x:Name="HistoryRange" SelectedIndex="0" Width="110" AutomationProperties.Name="History time range"><ComboBoxItem Content="Past 1h"/><ComboBoxItem Content="Past 6h"/><ComboBoxItem Content="Past 24h"/></ComboBox>
+              </Grid>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Classes="panel" Padding="12">
+                  <StackPanel Spacing="7">
+                    <TextBlock Text="CPU / RAM" FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10"><TextBlock Text="━ CPU" Foreground="{StaticResource AccentBrush}" FontSize="12"/><TextBlock Text="━ RAM" Foreground="#9CB8FF" FontSize="12"/></StackPanel>
+                    <local:MetricChart x:Name="ResourceChart" Height="166" AutomationProperties.Name="CPU and memory utilization history"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Classes="panel" Padding="12">
+                  <StackPanel Spacing="7">
+                    <TextBlock Text="Network traffic · Mbps" FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="10"><TextBlock Text="━ RX" Foreground="{StaticResource AccentBrush}" FontSize="12"/><TextBlock Text="━ TX" Foreground="#9CB8FF" FontSize="12"/></StackPanel>
+                    <local:MetricChart x:Name="NetworkChart" Height="166" IsNetwork="True" AutomationProperties.Name="Network traffic history"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </StackPanel>
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Services" Classes="heading"/><TextBlock Grid.Column="1" x:Name="ServiceCountText" Text="Unavailable" Classes="muted"/></Grid>
+              <Border x:Name="IssuesPanel" IsVisible="False" Background="#302923" BorderBrush="{StaticResource WarningBrush}" BorderThickness="3,0,0,0" Padding="12">
+                <ItemsControl x:Name="IssueList"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#F2D4AA" TextWrapping="Wrap" Margin="0,3"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              </Border>
+              <Border Classes="panel" Padding="0">
+                <StackPanel>
+                  <Border Background="#232C31" Padding="12,9">
+                    <Grid ColumnDefinitions="2*,*,*" ColumnSpacing="10"><TextBlock Text="Service" Classes="muted"/><TextBlock Grid.Column="1" Text="State" Classes="muted"/><TextBlock Grid.Column="2" Text="Result" Classes="muted"/></Grid>
+                  </Border>
+                  <TextBlock x:Name="ServicesEmpty" Text="Service inventory is unavailable." Classes="muted" TextWrapping="Wrap" Margin="12"/>
+                  <ItemsControl x:Name="ServicesList">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,10">
+                          <Grid ColumnDefinitions="2*,*,*" ColumnSpacing="10">
+                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{Binding Brush}" TextWrapping="Wrap"/>
+                            <TextBlock Grid.Column="2" Text="{Binding Result}" Classes="muted" TextWrapping="Wrap"/>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+          <StackPanel x:Name="ActivityPanel" Spacing="9" IsVisible="False">
+            <TextBlock Text="Recent state changes" Classes="heading"/>
+            <Border Classes="panel" Padding="12">
+              <ItemsControl x:Name="ActivityList"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </Border>
+          </StackPanel>
+          <TextBlock Text="Reachability and TCP probes do not verify application-level traffic. TCP socket counts are not unique users. Missing measurements are shown as —." Classes="muted" TextWrapping="Wrap"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>

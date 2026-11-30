@@ -1,0 +1,5 @@
+{
+  "service_prefixes": ["ssh", "sshd", "docker", "containerd", "xray", "sing-box", "hysteria", "wg-quick@", "openvpn", "nginx", "caddy"],
+  "services": [],
+  "interface": null
+}

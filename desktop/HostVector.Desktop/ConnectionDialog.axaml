@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HostVector.Desktop.ConnectionDialog"
+        Title="Connect to HostVector" Width="530" Height="730" MinWidth="460" MinHeight="430" WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="{StaticResource RailBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="23,18">
+      <StackPanel Spacing="6">
+        <TextBlock Text="Connect to your monitor" FontSize="22" FontWeight="SemiBold"/>
+        <TextBlock Text="Connect to the central read-only monitoring API through SSH." Classes="muted" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="23,18" Spacing="14">
+        <StackPanel Spacing="5"><TextBlock Text="Connection method"/><ComboBox x:Name="Mode" HorizontalAlignment="Stretch" SelectedIndex="0" AutomationProperties.Name="Connection method"><ComboBoxItem Content="Open an SSH tunnel automatically"/><ComboBoxItem Content="Use an existing local tunnel"/></ComboBox></StackPanel>
+        <StackPanel x:Name="SshFields" Spacing="12">
+          <StackPanel Spacing="5"><TextBlock Text="SSH server address"/><TextBox x:Name="HostField" Watermark="Server IP or host name" AutomationProperties.Name="SSH server address"/></StackPanel>
+          <Grid ColumnDefinitions="*,115" ColumnSpacing="10">
+            <StackPanel Spacing="5"><TextBlock Text="SSH account"/><TextBox x:Name="UserField" Watermark="Existing SSH user" AutomationProperties.Name="SSH account"/></StackPanel>
+            <StackPanel Grid.Column="1" Spacing="5"><TextBlock Text="SSH port"/><TextBox x:Name="SshPortField" Text="22" AutomationProperties.Name="SSH port"/></StackPanel>
+          </Grid>
+          <StackPanel Spacing="5"><TextBlock Text="Private SSH key"/><Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBox x:Name="IdentityField" Watermark="Path to your private key" AutomationProperties.Name="Private SSH key path"/><Button Grid.Column="1" x:Name="BrowseIdentity" Content="Browse"/></Grid></StackPanel>
+          <StackPanel Spacing="5"><TextBlock Text="Verified known_hosts file"/><Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBox x:Name="KnownHostsField" AutomationProperties.Name="Known hosts file path"/><Button Grid.Column="1" x:Name="BrowseKnownHosts" Content="Browse"/></Grid><TextBlock Text="Verify the host fingerprint independently before adding it. Unknown or changed host keys are rejected." Classes="muted" TextWrapping="Wrap"/></StackPanel>
+          <StackPanel Spacing="5"><TextBlock Text="Remote loopback API port"/><TextBox x:Name="RemotePortField" Text="18765" Width="130" HorizontalAlignment="Left" AutomationProperties.Name="Remote API port"/></StackPanel>
+          <TextBlock Text="Automatic mode uses the system OpenSSH client in non-interactive mode. For passphrase-protected keys or interactive authentication, open a verified SSH tunnel yourself and use the second mode." Classes="muted" TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel x:Name="ExternalFields" IsVisible="False" Spacing="6"><TextBlock Text="Local forwarded API port"/><TextBox x:Name="LocalPortField" Text="18765" Width="130" HorizontalAlignment="Left" AutomationProperties.Name="Local API port"/><TextBlock Text="The monitor connects only to 127.0.0.1. Keep your existing SSH tunnel open; the application does not manage or close it." Classes="muted" TextWrapping="Wrap"/></StackPanel>
+        <CheckBox x:Name="RememberField" Content="Remember connection settings on this device"/>
+        <CheckBox x:Name="AutoConnectField" Content="Connect automatically when HostVector starts"/>
+        <TextBlock Text="Only connection parameters and key file paths are saved locally. Private key contents and passwords are not stored." Classes="muted" TextWrapping="Wrap"/>
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" IsVisible="False"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="2" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="23,15" Background="{StaticResource RailBrush}">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8"><Button x:Name="CancelButton" Content="Cancel" IsCancel="True"/><Button x:Name="ApplyButton" Content="Connect" Classes="primary" IsDefault="True"/></StackPanel>
+    </Border>
+  </Grid>
+</Window>

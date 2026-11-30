@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>HostVector</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 35 28"><path d="M2 3h4v8h6V3h4v11h-3v10H9v-9H6v9H2zM17 3h4l4 12 4-12h4l-8 21z" fill="currentColor"/></svg></span><div><strong>HostVector</strong><span class="version" id="version">1.0 beta</span></div></div>
+    <div class="top-actions"><span class="connection" id="connection" role="status">Connecting…</span><button id="pause" aria-pressed="false" class="quiet">Pause</button><button id="refresh" class="primary">Refresh</button></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Servers">
+      <div class="side-heading"><h2>Servers</h2><span id="node-count">—</span></div>
+      <label class="search-label" for="search">Filter servers</label>
+      <input type="search" id="search" placeholder="Name or address" autocomplete="off">
+      <div id="nodes" class="node-list" aria-label="Server list"><p class="muted">Waiting for data…</p></div>
+      <div class="side-footer"><span class="lock" aria-hidden="true">▣</span><div>Read-only monitoring<br><small>Local API · SSH transport</small></div></div>
+    </aside>
+    <main id="main">
+      <div class="fleet-heading"><div><div class="kicker">INFRASTRUCTURE</div><h1>Fleet overview</h1><p class="muted">Health, connectivity and resource telemetry</p></div><span class="read-only">Read-only API</span></div>
+      <section class="fleet" aria-label="Fleet summary">
+        <div><span>Servers</span><strong id="total">—</strong></div>
+        <div><span>Reachable</span><strong class="good" id="reachable">—</strong></div>
+        <div><span>Needs attention</span><strong class="warn" id="degraded">—</strong></div>
+        <div><span>Unconfirmed</span><strong id="unknown">—</strong></div>
+        <div><span>Agents reporting</span><strong id="agents">—</strong></div>
+      </section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="empty" class="empty"><h1>No server selected</h1><p>Connect to the monitoring API to load your server inventory.</p><noscript>JavaScript is required to display live metrics.</noscript></div>
+      <section id="details" hidden aria-label="Selected server">
+        <div class="detail-heading"><div><div class="kicker">SELECTED SERVER</div><h1 id="name"></h1><p class="muted" id="address"></p></div><div class="detail-status"><span id="health" class="status-pill"></span><span class="muted" id="sample"></span></div></div>
+        <dl id="checks" class="checks" aria-label="Checks"></dl>
+        <section class="section" aria-labelledby="resources-title">
+          <div class="section-head"><h2 id="resources-title">Resources</h2><span id="agent-version" class="muted"></span></div>
+          <div id="resources" class="resources"></div>
+          <dl id="facts" class="facts"></dl>
+        </section>
+        <section class="section" aria-labelledby="history-title">
+          <div class="section-head history-head"><div><h2 id="history-title">History</h2><p class="muted" id="history-status">Waiting for measurements</p></div><div class="segments" aria-label="History range"><button data-hours="1" aria-pressed="true">1h</button><button data-hours="6" aria-pressed="false">6h</button><button data-hours="24" aria-pressed="false">24h</button></div></div>
+          <div class="charts"><figure><figcaption><strong>CPU / RAM</strong><span><i class="swatch cpu"></i> CPU <i class="swatch ram"></i> RAM</span></figcaption><svg id="resource-chart" viewBox="0 0 480 166" role="img" aria-label="CPU and RAM history"></svg></figure><figure><figcaption><strong>Network traffic</strong><span><i class="swatch cpu"></i> RX <i class="swatch ram"></i> TX</span></figcaption><svg id="network-chart" viewBox="0 0 480 166" role="img" aria-label="Network throughput history"></svg></figure></div>
+        </section>
+        <section class="section service-section" aria-labelledby="service-title"><div class="section-head"><h2 id="service-title">Services</h2><span id="service-count" class="muted"></span></div><div id="issues" class="issue-list" hidden></div><div class="table-wrap"><table><thead><tr><th scope="col">Service</th><th scope="col">State</th><th scope="col">Result</th></tr></thead><tbody id="services"></tbody></table></div></section>
+        <p class="footnote">Reachability and TCP probes do not verify application-level traffic. TCP socket counts are not unique users. Missing measurements are shown as —.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

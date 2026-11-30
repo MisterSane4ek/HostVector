@@ -1,0 +1,27 @@
+[Unit]
+Description=HostVector Core
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=hostvector-core
+Group=hostvector-core
+WorkingDirectory=/opt/hostvector
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 /opt/hostvector/monitor.py --config /etc/hostvector/nodes.json --state-dir /var/lib/hostvector
+Restart=on-failure
+RestartSec=5
+MemoryHigh=128M
+MemoryMax=256M
+TasksMax=64
+Nice=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hostvector
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+[Install]
+WantedBy=multi-user.target

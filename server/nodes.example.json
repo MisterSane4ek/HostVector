@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    {
+      "id": "local",
+      "name": "Local server",
+      "host": "127.0.0.1",
+      "local": true,
+      "port": null
+    }
+  ]
+}
