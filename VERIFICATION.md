@@ -11,6 +11,6 @@ Not verified: native Windows/.NET build, Inno Setup compilation, real systemd de
 
 ## Desktop beta.2 / R3 packaging
 
-Server sources and standalone scripts synchronized with the R3 payload. User-provided VPS logs confirm legacy update, staging and live API startup on Ubuntu 26.04, and earlier R2 enrollment on Estonia. Fresh installations and dependency bootstrap across distributions remain unverified. Desktop settings regression tests are included, but the development container has no .NET SDK or Inno Setup; Windows compilation, UI and installer behavior require CI or local testing.
+Server sources and standalone scripts synchronized with the R3 payload. Deployment checks covered legacy update, staging, API startup and agent enrollment; deployment-specific details are omitted. Fresh installations and dependency bootstrap across distributions remain unverified. Desktop settings regression tests are included, but the development container has no .NET SDK or Inno Setup; Windows compilation, UI and installer behavior require CI or local testing.
 
 Current packaging checks: 15/15 Python tests passed, Bash and JavaScript syntax passed, XML parsed, all four R3 embedded payloads match source and original R3 scripts. New C# settings tests not executed locally (no SDK).
