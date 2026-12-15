@@ -8,7 +8,9 @@ Self-hosted Linux server monitoring with a Python monitoring core, Linux agent, 
 
 ## Current version / Текущая версия
 
-**1.0.0-beta.3 — preliminary update kit / предварительный пакет обновления.**
+**Desktop 1.0.0-beta.3 — preliminary candidate / предварительный кандидат. Core beta.1.**
+
+**Release status / Статус публикации:** documentation is committed; the Beta 3 ZIP and Windows installer are not yet uploaded as GitHub Release assets, and the v1.0.0-beta.3 tag has not been created. / Документация закоммичена; ZIP Beta 3 и Windows-установщик ещё не загружены как assets GitHub Release, тег v1.0.0-beta.3 пока не создан.
 
 Beta 3 is supplied as an overlay for a pinned base commit, not as a complete source archive. Read the language-specific documentation before preparing or building it.
 
