@@ -21,7 +21,7 @@ See BETA3_README.md inside the kit for implementation details and limitations.
 
 ## Get Beta 3
 
-Update kit: [Beta 3 directory](downloads/beta3/)
+The update kit has been prepared locally, but the ZIP and Windows installer have not yet been attached to GitHub. Do not treat files in this repository as a downloadable release until the official v1.0.0-beta.3 GitHub Release is published.
 
 > This kit is neither the complete source tree nor a Windows installer. prepare.py downloads the pinned base source revision, verifies Git blob SHA-1 values for the files it changes, and applies the overlay into a new directory.
 
