@@ -1,0 +1,5 @@
+HostVector-Setup-x64.exe  b16057c9724a17c919827953eefe148d2be1aabd7c5babe0ef7d4832f2f15ea4
+HostVector-Beta3-Cleaned.zip  ce27609b7caf3c0a29dcc4c6a97554e4893422541ceb8549777cbb3c0cc3fbb7
+
+Note: these checksums identify the user-provided files prepared for Beta 3. They do not prove publisher identity or code-signing provenance.
+Примечание: контрольные суммы относятся к переданным файлам Beta 3. Они не подтверждают личность издателя и не заменяют цифровую подпись.
